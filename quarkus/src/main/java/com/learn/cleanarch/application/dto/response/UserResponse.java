@@ -8,5 +8,6 @@ public record UserResponse(
     String username,
     String email,
     Role role,
+    boolean active,
     LocalDateTime createdAt
 ) {}

@@ -10,6 +10,7 @@ public interface ProductRepository {
     Optional<Product> findById(Long id);
     List<Product> findAll();
     List<Product> findByCreatedBy(String username);
+    List<Product> search(String query);
     long count();
     void delete(Long id);
     boolean existsById(Long id);

@@ -1,0 +1,110 @@
+<div class="page-container fade-in">
+  <div class="users-header">
+    <div>
+      <h1 class="page-title">Usuarios</h1>
+      <p class="page-subtitle">{{ users().length }} usuarios registrados en el sistema</p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" color="accent" style="border-radius:4px" />
+  }
+
+  <div class="card table-card">
+    <table mat-table [dataSource]="users()">
+
+      <!-- ID -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>#</th>
+        <td mat-cell *matCellDef="let u" class="id-cell">{{ u.id }}</td>
+      </ng-container>
+
+      <!-- Username -->
+      <ng-container matColumnDef="username">
+        <th mat-header-cell *matHeaderCellDef>Usuario</th>
+        <td mat-cell *matCellDef="let u">
+          <div class="user-cell">
+            <div class="user-cell__avatar">{{ u.username[0].toUpperCase() }}</div>
+            <div>
+              <span class="user-cell__name">{{ u.username }}</span>
+              <span class="user-cell__email">{{ u.email }}</span>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Email (hidden on mobile via CSS) -->
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef class="hide-sm">Email</th>
+        <td mat-cell *matCellDef="let u" class="hide-sm email-cell">{{ u.email }}</td>
+      </ng-container>
+
+      <!-- Role -->
+      <ng-container matColumnDef="role">
+        <th mat-header-cell *matHeaderCellDef>Rol</th>
+        <td mat-cell *matCellDef="let u">
+          <span class="role-badge" [class.role-badge--admin]="u.role === 'ADMIN'">
+            <mat-icon>{{ u.role === 'ADMIN' ? 'shield' : 'person' }}</mat-icon>
+            {{ u.role }}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Status -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Estado</th>
+        <td mat-cell *matCellDef="let u">
+          <span class="badge" [class.badge--success]="u.active" [class.badge--danger]="!u.active">
+            <span class="badge__dot"></span>
+            {{ u.active ? 'Activo' : 'Inactivo' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Created At -->
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef class="hide-sm">Registrado</th>
+        <td mat-cell *matCellDef="let u" class="hide-sm date-cell">
+          {{ u.createdAt | date:'dd/MM/yyyy' }}
+        </td>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let u">
+          <div class="actions-cell">
+            <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="Acciones">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="toggleRole(u)">
+                <mat-icon>swap_horiz</mat-icon>
+                Cambiar a {{ u.role === 'ADMIN' ? 'USER' : 'ADMIN' }}
+              </button>
+              <button mat-menu-item (click)="toggleStatus(u)">
+                <mat-icon>{{ u.active ? 'block' : 'check_circle' }}</mat-icon>
+                {{ u.active ? 'Desactivar' : 'Activar' }}
+              </button>
+              <mat-divider />
+              <button mat-menu-item class="menu-delete" (click)="delete(u)">
+                <mat-icon>delete_outline</mat-icon>
+                Eliminar
+              </button>
+            </mat-menu>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns;" class="table-row"></tr>
+    </table>
+
+    @if (!loading() && users().length === 0) {
+      <div class="empty-table">
+        <mat-icon>group</mat-icon>
+        <p>No hay usuarios registrados</p>
+      </div>
+    }
+  </div>
+</div>

@@ -18,3 +18,11 @@ export interface CreateProductRequest {
 }
 
 export interface UpdateProductRequest extends CreateProductRequest {}
+
+export interface ProductStats {
+  total: number;
+  inStock: number;
+  outOfStock: number;
+  totalValue: number;
+  averagePrice: number;
+}

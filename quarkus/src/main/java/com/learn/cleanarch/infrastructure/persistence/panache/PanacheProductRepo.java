@@ -12,4 +12,9 @@ public class PanacheProductRepo implements PanacheRepositoryBase<ProductJpaEntit
     public List<ProductJpaEntity> findByCreatedBy(String username) {
         return list("createdBy", username);
     }
+
+    public List<ProductJpaEntity> search(String query) {
+        String q = "%" + query.toLowerCase() + "%";
+        return list("LOWER(name) LIKE ?1 OR LOWER(description) LIKE ?1", q);
+    }
 }

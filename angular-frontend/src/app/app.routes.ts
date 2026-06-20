@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { adminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
   {
@@ -19,6 +20,15 @@ export const routes: Routes = [
       {
         path: 'products',
         loadChildren: () => import('./features/products/products.routes').then(m => m.PRODUCT_ROUTES)
+      },
+      {
+        path: 'users',
+        canActivate: [adminGuard],
+        loadChildren: () => import('./features/users/users.routes').then(m => m.USERS_ROUTES)
+      },
+      {
+        path: 'profile',
+        loadComponent: () => import('./features/profile/profile.component').then(m => m.ProfileComponent)
       }
     ]
   },

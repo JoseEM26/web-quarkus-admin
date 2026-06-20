@@ -1,0 +1,70 @@
+<div class="page-container fade-in">
+  <h1 class="page-title">Mi Perfil</h1>
+  <p class="page-subtitle">Información de tu cuenta</p>
+
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" color="accent" style="border-radius:4px;margin-bottom:24px" />
+  }
+
+  @if (user(); as u) {
+    <div class="profile-grid">
+
+      <!-- Avatar card -->
+      <div class="card avatar-card">
+        <div class="avatar-big">{{ u.username[0].toUpperCase() }}</div>
+        <h2 class="avatar-name">{{ u.username }}</h2>
+        <span class="role-badge" [class.role-badge--admin]="u.role === 'ADMIN'">
+          <mat-icon>{{ u.role === 'ADMIN' ? 'shield' : 'person' }}</mat-icon>
+          {{ u.role }}
+        </span>
+        <span class="status-badge" [class.status-badge--active]="u.active" [class.status-badge--inactive]="!u.active">
+          {{ u.active ? 'Cuenta activa' : 'Cuenta inactiva' }}
+        </span>
+      </div>
+
+      <!-- Details card -->
+      <div class="card details-card">
+        <h3 class="details-title">Detalles de la cuenta</h3>
+
+        <div class="field-group">
+          <div class="field">
+            <div class="field__icon"><mat-icon>person</mat-icon></div>
+            <div>
+              <label>Usuario</label>
+              <span>{{ u.username }}</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__icon"><mat-icon>email</mat-icon></div>
+            <div>
+              <label>Email</label>
+              <span>{{ u.email }}</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__icon"><mat-icon>badge</mat-icon></div>
+            <div>
+              <label>ID de usuario</label>
+              <span>#{{ u.id }}</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__icon"><mat-icon>calendar_today</mat-icon></div>
+            <div>
+              <label>Miembro desde</label>
+              <span>{{ u.createdAt | date:'dd MMMM yyyy' : '' : 'es-PE' }}</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__icon"><mat-icon>security</mat-icon></div>
+            <div>
+              <label>Rol</label>
+              <span>{{ u.role === 'ADMIN' ? 'Administrador' : 'Usuario estándar' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  }
+</div>

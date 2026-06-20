@@ -27,6 +27,8 @@ export class SidebarComponent {
   navItems: NavItem[] = [
     { label: 'Dashboard',  icon: 'dashboard',   route: '/dashboard' },
     { label: 'Productos',  icon: 'inventory_2', route: '/products'  },
+    { label: 'Usuarios',   icon: 'group',       route: '/users', adminOnly: true },
+    { label: 'Mi Perfil',  icon: 'account_circle', route: '/profile' },
   ];
 
   get visibleItems() {

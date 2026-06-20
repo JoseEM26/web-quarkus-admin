@@ -47,6 +47,11 @@ public class ProductRepositoryAdapter implements ProductRepository {
     }
 
     @Override
+    public List<Product> search(String query) {
+        return mapper.toDomainList(panacheProductRepo.search(query));
+    }
+
+    @Override
     public long count() {
         return panacheProductRepo.count();
     }
