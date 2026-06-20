@@ -1,0 +1,56 @@
+<div class="dialog-header">
+  <h2>{{ isEdit() ? 'Editar producto' : 'Nuevo producto' }}</h2>
+  <button mat-icon-button mat-dialog-close>
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="product-form" id="product-form" (ngSubmit)="submit()">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre del producto</mat-label>
+      <mat-icon matPrefix>label_outline</mat-icon>
+      <input matInput formControlName="name" placeholder="Ej: Laptop Pro" />
+      @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
+        <mat-error>El nombre es requerido</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Descripción</mat-label>
+      <mat-icon matPrefix>description</mat-icon>
+      <textarea matInput formControlName="description" placeholder="Describe el producto..." rows="3"></textarea>
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Precio (S/)</mat-label>
+        <mat-icon matPrefix>payments</mat-icon>
+        <input matInput formControlName="price" type="number" placeholder="0.00" min="0.01" step="0.01" />
+        @if (form.get('price')?.hasError('min') && form.get('price')?.touched) {
+          <mat-error>El precio debe ser mayor a 0</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cantidad</mat-label>
+        <mat-icon matPrefix>warehouse</mat-icon>
+        <input matInput formControlName="quantity" type="number" placeholder="0" min="0" />
+      </mat-form-field>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-raised-button class="btn-primary" type="submit" form="product-form" [disabled]="form.invalid || loading()">
+    @if (loading()) {
+      <mat-spinner diameter="18" />
+    } @else {
+      <mat-icon>{{ isEdit() ? 'save' : 'add' }}</mat-icon>
+      {{ isEdit() ? 'Guardar cambios' : 'Crear producto' }}
+    }
+  </button>
+</mat-dialog-actions>

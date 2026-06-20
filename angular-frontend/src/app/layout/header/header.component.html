@@ -1,0 +1,31 @@
+<header class="header">
+  <div class="header__left">
+    <button mat-icon-button class="header__toggle" (click)="menuToggle.emit()">
+      <mat-icon>menu</mat-icon>
+    </button>
+  </div>
+
+  <div class="header__right">
+    <!-- User menu -->
+    <button mat-button [matMenuTriggerFor]="userMenu" class="header__user-btn">
+      <div class="header__user-avatar">
+        {{ auth.currentUser()?.username?.[0]?.toUpperCase() }}
+      </div>
+      <span class="header__user-name">{{ auth.currentUser()?.username }}</span>
+      <mat-icon>keyboard_arrow_down</mat-icon>
+    </button>
+
+    <mat-menu #userMenu="matMenu" xPosition="before" class="user-menu">
+      <div class="user-menu__info">
+        <strong>{{ auth.currentUser()?.username }}</strong>
+        <small>{{ auth.currentUser()?.email }}</small>
+        <span class="user-menu__role">{{ auth.currentUser()?.role }}</span>
+      </div>
+      <mat-divider />
+      <button mat-menu-item (click)="auth.logout()">
+        <mat-icon color="warn">logout</mat-icon>
+        Cerrar sesión
+      </button>
+    </mat-menu>
+  </div>
+</header>

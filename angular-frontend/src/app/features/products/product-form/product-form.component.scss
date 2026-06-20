@@ -1,0 +1,29 @@
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 0;
+  h2 { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
+}
+
+mat-dialog-content { padding: 16px 24px !important; }
+mat-dialog-actions { padding: 8px 24px 20px !important; gap: 8px; }
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+button[type="submit"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}

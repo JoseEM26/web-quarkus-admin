@@ -1,0 +1,73 @@
+<div class="auth-page">
+  <!-- Left Panel -->
+  <div class="auth-page__panel">
+    <div class="auth-page__brand">
+      <div class="auth-page__logo">
+        <mat-icon>bolt</mat-icon>
+      </div>
+      <h1>Quarkus<strong>Admin</strong></h1>
+    </div>
+    <p class="auth-page__tagline">
+      Panel de administración construido con<br>
+      <strong>Quarkus</strong> · <strong>Clean Architecture</strong> · <strong>JWT</strong>
+    </p>
+    <div class="auth-page__features">
+      @for (f of ['REST API con JWT seguro', 'Clean Architecture', 'Panache ORM', 'Roles y permisos']; track f) {
+        <div class="auth-page__feature">
+          <mat-icon>check_circle</mat-icon>
+          <span>{{ f }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Right Panel / Form -->
+  <div class="auth-page__form-wrap">
+    <div class="auth-page__card fade-in">
+      <h2 class="auth-page__title">Bienvenido</h2>
+      <p class="auth-page__subtitle">Ingresa tus credenciales para continuar</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Usuario</mat-label>
+          <mat-icon matPrefix>person_outline</mat-icon>
+          <input matInput formControlName="username" placeholder="Tu usuario" autocomplete="username" />
+          @if (form.get('username')?.hasError('required') && form.get('username')?.touched) {
+            <mat-error>El usuario es requerido</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <input matInput formControlName="password" [type]="showPass() ? 'text' : 'password'" placeholder="Tu contraseña" autocomplete="current-password" />
+          <button mat-icon-button matSuffix type="button" (click)="showPass.set(!showPass())">
+            <mat-icon>{{ showPass() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.get('password')?.hasError('required') && form.get('password')?.touched) {
+            <mat-error>La contraseña es requerida</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-raised-button class="btn-primary" type="submit" [disabled]="form.invalid || loading()">
+          @if (loading()) {
+            <mat-spinner diameter="20" />
+          } @else {
+            <mat-icon>login</mat-icon>
+            Iniciar sesión
+          }
+        </button>
+      </form>
+
+      <div class="auth-page__footer">
+        ¿No tienes cuenta?
+        <a routerLink="/auth/register">Regístrate aquí</a>
+      </div>
+
+      <div class="auth-page__demo">
+        <span>Credenciales demo:</span>
+        <code>admin / admin123</code>
+      </div>
+    </div>
+  </div>
+</div>

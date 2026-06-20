@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+
+  # =====================================================================
+  # PostgreSQL — expuesto en 5433 (no 5432) para evitar conflicto local
+  # =====================================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: cleanarch-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cleanarch_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - cleanarch-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cleanarch_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # =====================================================================
+  # Quarkus API — perfil "docker" activa datasource al contenedor postgres
+  # =====================================================================
+  quarkus-api:
+    build:
+      context: ./quarkus
+      dockerfile: Dockerfile
+    container_name: cleanarch-api
+    restart: unless-stopped
+    environment:
+      QUARKUS_PROFILE: docker
+      # Sobrescribe solo lo que cambia vs development
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://postgres:5432/cleanarch_db
+      QUARKUS_DATASOURCE_USERNAME: postgres
+      QUARKUS_DATASOURCE_PASSWORD: postgres
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - cleanarch-net
+
+  # =====================================================================
+  # Angular Frontend — nginx sirve la SPA y enruta al API
+  # =====================================================================
+  angular-app:
+    build:
+      context: ./angular-frontend
+      dockerfile: Dockerfile
+    container_name: cleanarch-frontend
+    restart: unless-stopped
+    ports:
+      - "4200:80"
+    depends_on:
+      - quarkus-api
+    networks:
+      - cleanarch-net
+
+networks:
+  cleanarch-net:
+    driver: bridge
+
+volumes:
+  postgres_data:

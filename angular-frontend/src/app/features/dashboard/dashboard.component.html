@@ -1,0 +1,55 @@
+<div class="page-container fade-in">
+  <h1 class="page-title">Dashboard</h1>
+  <p class="page-subtitle">Bienvenido, <strong>{{ auth.currentUser()?.username }}</strong> · {{ auth.currentUser()?.role }}</p>
+
+  <!-- Stats -->
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" color="accent" style="border-radius:4px;margin-bottom:24px" />
+  } @else {
+    <div class="stats-grid">
+      @for (s of stats(); track s.label) {
+        <div class="stat-card">
+          <div class="stat-card__icon" [style.background]="s.bg" [style.color]="s.color">
+            <mat-icon>{{ s.icon }}</mat-icon>
+          </div>
+          <div class="stat-card__body">
+            <span class="stat-card__value">{{ s.value }}</span>
+            <span class="stat-card__label">{{ s.label }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Recent products -->
+  <div class="card" style="margin-top: 24px;">
+    <div class="section-header">
+      <h3>Productos recientes</h3>
+      <a mat-button routerLink="/products" color="primary">
+        Ver todos <mat-icon>arrow_forward</mat-icon>
+      </a>
+    </div>
+
+    <div class="product-list">
+      @for (p of recentProducts; track p.id) {
+        <div class="product-row">
+          <div class="product-row__icon">
+            <mat-icon>inventory_2</mat-icon>
+          </div>
+          <div class="product-row__info">
+            <span class="product-row__name">{{ p.name }}</span>
+            <span class="product-row__meta">{{ p.createdBy }} · {{ p.quantity }} unidades</span>
+          </div>
+          <div class="product-row__right">
+            <span class="product-row__price">S/ {{ p.price | number:'1.2-2' }}</span>
+            <span class="badge" [class.badge--success]="p.inStock" [class.badge--danger]="!p.inStock">
+              {{ p.inStock ? 'En stock' : 'Sin stock' }}
+            </span>
+          </div>
+        </div>
+      } @empty {
+        <p class="empty-state">No hay productos aún. <a routerLink="/products">Crear uno</a></p>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+# ── Quarkus / Java / Maven ────────────────────────────────────
+target/
+.quarkus/
+*.class
+*.jar
+!**/test/**/*.jar
+hs_err_pid*
+
+# Maven wrapper jar (conservar el .properties)
+.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# ── Angular / Node ────────────────────────────────────────────
+node_modules/
+dist/
+.angular/
+*.js.map
+.sass-cache/
+.npm/
+
+# ── Docker ────────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ── Entorno / secretos ────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# Claves JWT — en dev se incluyen; descomentar en producción
+# *.pem
+
+# ── IDEs ──────────────────────────────────────────────────────
+.idea/
+!.idea/runConfigurations/
+.vscode/
+!.vscode/extensions.json
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.factorypath
+*.suo
+*.user
+nbproject/
+
+# ── Sistema operativo ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Tests / cobertura ─────────────────────────────────────────
+coverage/
+.nyc_output/

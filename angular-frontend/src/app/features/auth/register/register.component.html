@@ -1,0 +1,75 @@
+<div class="auth-page">
+  <div class="auth-page__panel">
+    <div class="auth-page__brand">
+      <div class="auth-page__logo"><mat-icon>bolt</mat-icon></div>
+      <h1>Quarkus<strong>Admin</strong></h1>
+    </div>
+    <p class="auth-page__tagline">Crea tu cuenta y empieza a gestionar tus productos.</p>
+    <div class="auth-page__features">
+      @for (f of ['Acceso inmediato', 'Rol USER por defecto', 'JWT automático', 'Panel completo']; track f) {
+        <div class="auth-page__feature">
+          <mat-icon>check_circle</mat-icon>
+          <span>{{ f }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="auth-page__form-wrap">
+    <div class="auth-page__card fade-in">
+      <h2 class="auth-page__title">Crear cuenta</h2>
+      <p class="auth-page__subtitle">Completa el formulario para registrarte</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Usuario</mat-label>
+          <mat-icon matPrefix>person_outline</mat-icon>
+          <input matInput formControlName="username" placeholder="Ej: johndoe" />
+          @if (form.get('username')?.hasError('minlength') && form.get('username')?.touched) {
+            <mat-error>Mínimo 3 caracteres</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Correo electrónico</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput formControlName="email" placeholder="correo@ejemplo.com" type="email" />
+          @if (form.get('email')?.hasError('email') && form.get('email')?.touched) {
+            <mat-error>Correo inválido</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <input matInput formControlName="password" [type]="showPass() ? 'text' : 'password'" placeholder="Mínimo 6 caracteres" />
+          <button mat-icon-button matSuffix type="button" (click)="showPass.set(!showPass())">
+            <mat-icon>{{ showPass() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Confirmar contraseña</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput formControlName="confirm" [type]="showPass() ? 'text' : 'password'" placeholder="Repite tu contraseña" />
+          @if (form.hasError('passwordMismatch') && form.get('confirm')?.touched) {
+            <mat-error>Las contraseñas no coinciden</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-raised-button class="btn-primary" type="submit" [disabled]="form.invalid || loading()">
+          @if (loading()) {
+            <mat-spinner diameter="20" />
+          } @else {
+            <mat-icon>person_add</mat-icon>
+            Crear cuenta
+          }
+        </button>
+      </form>
+
+      <div class="auth-page__footer">
+        ¿Ya tienes cuenta? <a routerLink="/auth/login">Inicia sesión</a>
+      </div>
+    </div>
+  </div>
+</div>
